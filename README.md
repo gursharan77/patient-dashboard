@@ -81,7 +81,7 @@ patient-dashboard/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/patient-dashboard.git
+git clone https://github.com/gursharan77/patient-dashboard.git
 cd patient-dashboard
 ```
 
