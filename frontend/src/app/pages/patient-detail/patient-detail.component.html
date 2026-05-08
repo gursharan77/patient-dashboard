@@ -1,0 +1,150 @@
+<app-spinner [visible]="loading()"></app-spinner>
+
+<div class="detail-layout">
+  <!-- Header -->
+  <header class="detail-header">
+    <div class="header-inner">
+      <button
+        pButton
+        icon="pi pi-arrow-left"
+        class="p-button-text p-button-plain back-btn"
+        (click)="goBack()"
+        pTooltip="Back to Dashboard"
+        tooltipPosition="right"
+      ></button>
+      <div class="header-brand">
+        <i class="pi pi-heart-fill brand-icon"></i>
+        <span class="brand-name">PatientCare</span>
+      </div>
+      <h1 class="header-title">Patient Details</h1>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    @if (!loading() && patient(); as p) {
+      <!-- Patient Info Card -->
+      <p-card styleClass="detail-card">
+        <ng-template pTemplate="header">
+          <div class="patient-card-header">
+            <div class="patient-avatar">
+              {{ p.firstName.charAt(0) }}{{ p.lastName.charAt(0) }}
+            </div>
+            <div class="patient-header-info">
+              <h2 class="patient-full-name">{{ fullName() }}</h2>
+              <p class="patient-email">
+                <i class="pi pi-envelope"></i> {{ p.email }}
+              </p>
+              <app-status-badge [status]="p.status"></app-status-badge>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-divider></p-divider>
+
+        <!-- Detail fields -->
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">
+              <i class="pi pi-user detail-icon"></i>First Name
+            </span>
+            <span class="detail-value">{{ p.firstName }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">
+              <i class="pi pi-user detail-icon"></i>Last Name
+            </span>
+            <span class="detail-value">{{ p.lastName }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">
+              <i class="pi pi-envelope detail-icon"></i>Email Address
+            </span>
+            <span class="detail-value">{{ p.email }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">
+              <i class="pi pi-calendar detail-icon"></i>Date of Birth
+            </span>
+            <span class="detail-value">
+              {{ formatDate(p.dateOfBirth) }}
+              <span class="age-badge">({{ calcAge(p.dateOfBirth) }} yrs)</span>
+            </span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">
+              <i class="pi pi-calendar-plus detail-icon"></i>Registered Date
+            </span>
+            <span class="detail-value">{{ formatDate(p.registeredDate) }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">
+              <i class="pi pi-id-card detail-icon"></i>Patient ID
+            </span>
+            <span class="detail-value detail-id">{{ p._id }}</span>
+          </div>
+        </div>
+
+        <p-divider></p-divider>
+
+        <!-- Status Update -->
+        <div class="status-update-section">
+          <h3 class="section-title">
+            <i class="pi pi-sync"></i> Update Status
+          </h3>
+          <div class="status-update-row">
+            <p-dropdown
+              [options]="statusOptions"
+              [(ngModel)]="selectedStatus"
+              optionLabel="label"
+              optionValue="value"
+              (ngModelChange)="onStatusChange($event)"
+              [disabled]="updating()"
+              styleClass="status-select"
+              appendTo="body"
+            ></p-dropdown>
+            @if (updating()) {
+              <span class="updating-indicator">
+                <i class="pi pi-spin pi-spinner"></i> Updating…
+              </span>
+            }
+          </div>
+          <p class="status-hint">Changing this dropdown will immediately save the new status.</p>
+        </div>
+
+        <p-divider></p-divider>
+
+        <!-- Actions -->
+        <div class="card-actions">
+          <button
+            pButton
+            icon="pi pi-arrow-left"
+            label="Back to Dashboard"
+            class="p-button-outlined"
+            (click)="goBack()"
+          ></button>
+        </div>
+      </p-card>
+    }
+
+    @if (!loading() && !patient()) {
+      <p-card styleClass="not-found-card">
+        <div class="not-found">
+          <i class="pi pi-exclamation-triangle not-found-icon"></i>
+          <h2>Patient Not Found</h2>
+          <p>The requested patient record could not be found.</p>
+          <button
+            pButton
+            icon="pi pi-arrow-left"
+            label="Back to Dashboard"
+            (click)="goBack()"
+          ></button>
+        </div>
+      </p-card>
+    }
+  </main>
+</div>

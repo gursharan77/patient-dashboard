@@ -1,0 +1,173 @@
+<app-spinner [visible]="loading()"></app-spinner>
+
+<div class="form-layout">
+  <!-- Header -->
+  <header class="form-header">
+    <div class="header-inner">
+      <button
+        pButton
+        icon="pi pi-arrow-left"
+        class="p-button-text p-button-plain back-btn"
+        (click)="goBack()"
+      ></button>
+      <div class="header-brand">
+        <i class="pi pi-heart-fill brand-icon"></i>
+        <span class="brand-name">PatientCare</span>
+      </div>
+      <h1 class="header-title">Add New Patient</h1>
+    </div>
+  </header>
+
+  <main class="form-main">
+    <p-card styleClass="form-card">
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <i class="pi pi-user-plus card-icon"></i>
+          <div>
+            <h2 class="card-title">Patient Registration</h2>
+            <p class="card-subtitle">Fill in the details below to register a new patient</p>
+          </div>
+        </div>
+      </ng-template>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-grid">
+          <!-- First Name -->
+          <div class="form-field">
+            <label for="firstName" class="field-label">
+              First Name <span class="required">*</span>
+            </label>
+            <input
+              pInputText
+              id="firstName"
+              formControlName="firstName"
+              placeholder="e.g. Emma"
+              [class.ng-invalid]="isInvalid('firstName')"
+              [class.ng-dirty]="true"
+              autocomplete="given-name"
+            />
+            @if (hasError('firstName', 'required')) {
+              <small class="error-msg"><i class="pi pi-exclamation-circle"></i> First name is required</small>
+            }
+            @if (hasError('firstName', 'minlength')) {
+              <small class="error-msg"><i class="pi pi-exclamation-circle"></i> Minimum 2 characters required</small>
+            }
+          </div>
+
+          <!-- Last Name -->
+          <div class="form-field">
+            <label for="lastName" class="field-label">
+              Last Name <span class="required">*</span>
+            </label>
+            <input
+              pInputText
+              id="lastName"
+              formControlName="lastName"
+              placeholder="e.g. Johnson"
+              [class.ng-invalid]="isInvalid('lastName')"
+              [class.ng-dirty]="true"
+              autocomplete="family-name"
+            />
+            @if (hasError('lastName', 'required')) {
+              <small class="error-msg"><i class="pi pi-exclamation-circle"></i> Last name is required</small>
+            }
+            @if (hasError('lastName', 'minlength')) {
+              <small class="error-msg"><i class="pi pi-exclamation-circle"></i> Minimum 2 characters required</small>
+            }
+          </div>
+
+          <!-- Email -->
+          <div class="form-field form-field--full">
+            <label for="email" class="field-label">
+              Email Address <span class="required">*</span>
+            </label>
+            <input
+              pInputText
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="e.g. emma.johnson@email.com"
+              [class.ng-invalid]="isInvalid('email')"
+              [class.ng-dirty]="true"
+              autocomplete="email"
+            />
+            @if (hasError('email', 'required')) {
+              <small class="error-msg"><i class="pi pi-exclamation-circle"></i> Email is required</small>
+            }
+            @if (hasError('email', 'email')) {
+              <small class="error-msg"><i class="pi pi-exclamation-circle"></i> Please enter a valid email address</small>
+            }
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="form-field">
+            <label for="dateOfBirth" class="field-label">
+              Date of Birth <span class="required">*</span>
+            </label>
+            <p-calendar
+              inputId="dateOfBirth"
+              formControlName="dateOfBirth"
+              [maxDate]="maxDate"
+              dateFormat="yy-mm-dd"
+              [showIcon]="true"
+              placeholder="YYYY-MM-DD"
+              [class.ng-invalid]="isInvalid('dateOfBirth')"
+              styleClass="w-full"
+              appendTo="body"
+            ></p-calendar>
+            @if (hasError('dateOfBirth', 'required')) {
+              <small class="error-msg"><i class="pi pi-exclamation-circle"></i> Date of birth is required</small>
+            }
+            @if (hasError('dateOfBirth', 'futureDate')) {
+              <small class="error-msg"><i class="pi pi-exclamation-circle"></i> Date of birth must be in the past</small>
+            }
+          </div>
+
+          <!-- Status -->
+          <div class="form-field">
+            <label for="status" class="field-label">
+              Status <span class="required">*</span>
+            </label>
+            <p-dropdown
+              inputId="status"
+              formControlName="status"
+              [options]="statusOptions"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Select status"
+              [class.ng-invalid]="isInvalid('status')"
+              styleClass="w-full"
+              appendTo="body"
+            ></p-dropdown>
+            @if (hasError('status', 'required')) {
+              <small class="error-msg"><i class="pi pi-exclamation-circle"></i> Status is required</small>
+            }
+          </div>
+        </div>
+
+        <p-divider></p-divider>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button
+            pButton
+            type="button"
+            label="Cancel"
+            icon="pi pi-times"
+            class="p-button-outlined p-button-secondary"
+            (click)="goBack()"
+            [disabled]="loading()"
+          ></button>
+          <button
+            pButton
+            type="submit"
+            [label]="loading() ? 'Saving…' : 'Register Patient'"
+            [icon]="loading() ? 'pi pi-spin pi-spinner' : 'pi pi-check'"
+            class="p-button-primary submit-btn"
+            [disabled]="loading()"
+          ></button>
+        </div>
+      </form>
+    </p-card>
+  </main>
+</div>

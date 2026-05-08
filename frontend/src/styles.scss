@@ -1,0 +1,79 @@
+@import "primeicons/primeicons.css";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  font-size: 16px;
+  color: #111827;
+  background: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+}
+
+.p-card {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.p-card .p-card-content {
+  padding: 1.25rem;
+}
+
+.p-button {
+  border-radius: 8px;
+}
+
+.p-inputtext {
+  border-radius: 8px;
+}
+
+.p-dropdown {
+  border-radius: 8px;
+}
+
+.p-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  background: #f1f5f9;
+  color: #374151;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 0.85rem 1rem;
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+}
+
+.p-datatable.p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+  background: #eff6ff !important;
+}
+
+.p-toast .p-toast-message {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.w-full {
+  width: 100% !important;
+}
+
+.p-tag-value {
+  text-transform: capitalize;
+}
